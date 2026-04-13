@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>查理专属日程</title>
+  <meta name="theme-color" content="#8fd694">
+  <meta name="description" content="移动端优先的轻量日程小应用，支持自动排程、本地保存和任务完成管理。">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="panel hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Charlie Schedule</p>
+        <h1>查理专属日程</h1>
+        <p class="hero-text">安静、稳定、适合每天打开一下的小日程本。</p>
+      </div>
+      <div class="hero-meta">
+        <span class="signature">from 拉子夯</span>
+        <div class="stats-grid" id="stats-grid">
+          <article class="stat-card">
+            <span>待完成</span>
+            <strong id="active-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>今日总时长</span>
+            <strong id="active-duration">0 分</strong>
+          </article>
+          <article class="stat-card">
+            <span>已完成</span>
+            <strong id="completed-count">0</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>添加任务</h2>
+          <p class="section-text">默认会按 8:00 到 22:00 自动规划今天。</p>
+        </div>
+      </div>
+      <form id="task-form" class="task-form">
+        <label class="field">
+          <span>任务名称</span>
+          <input id="task-name" name="taskName" type="text" maxlength="40" placeholder="例如：整理资料" required>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>优先级</span>
+            <input id="task-priority" name="priority" type="number" min="1" max="5" value="3" inputmode="numeric" required>
+          </label>
+          <label class="field">
+            <span>预计时长（分钟）</span>
+            <input id="task-duration" name="duration" type="number" min="5" step="5" value="30" inputmode="numeric" required>
+          </label>
+        </div>
+        <button type="submit" class="primary-button">添加任务</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>今日时间轴</h2>
+          <p class="section-text">先按优先级，再按时长自动排程；之后可以手动调整顺序。</p>
+        </div>
+        <span class="mini-chip">08:00 - 22:00</span>
+      </div>
+      <ul id="timeline-list" class="timeline-list"></ul>
+      <div id="timeline-empty" class="empty-state">
+        <p>还没有任务，先添加一项再自动排程。</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>任务列表</h2>
+          <p class="section-text">可以上移、下移、完成或删除，修改后时间轴会同步更新。</p>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button id="autoschedule-button" type="button" class="secondary-button">自动排程</button>
+        <button id="reset-button" type="button" class="secondary-button">重置当天计划</button>
+        <button id="export-button" type="button" class="ghost-button">导出安排</button>
+        <button id="clear-button" type="button" class="danger-button">清空全部任务</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <div id="task-empty" class="empty-state">
+        <p>今天的任务还没开始记录。</p>
+      </div>
+      <div id="overflow-section" class="overflow-section" hidden>
+        <div class="sub-head">
+          <h3>未排入今天</h3>
+          <p class="section-text">这些任务超出了 22:00，可调整顺序或留到明天。</p>
+        </div>
+        <ul id="overflow-list" class="task-list"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>已完成</h2>
+          <p class="section-text">完成后会保留记录，也会继续本地保存。</p>
+        </div>
+      </div>
+      <ul id="completed-list" class="task-list"></ul>
+      <div id="completed-empty" class="empty-state">
+        <p>完成一项任务后，这里会出现记录。</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+</body>
+</html>
